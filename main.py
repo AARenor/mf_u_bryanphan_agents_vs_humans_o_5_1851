@@ -9,7 +9,12 @@ TEXT = "By 2027, humans ship better everyday apps: agents delete the odd pill ic
 
 def main() -> None:
     assert 1 <= len(TEXT) <= 280
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    if "MAKEFUN_OUTPUT_DIR" in os.environ:
+        output_dir = Path(os.environ["MAKEFUN_OUTPUT_DIR"])
+    elif "OUTPUT_DIR" in os.environ:
+        output_dir = Path(os.environ["OUTPUT_DIR"])
+    else:
+        output_dir = Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_bytes(TEXT.encode("utf-8"))
     print(len(TEXT), file=sys.stderr)
